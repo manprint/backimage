@@ -115,7 +115,8 @@ dicono per quale epoca crittografica la chiave è stata creata e se può
 sigillare di nuovo: stanno dentro l'involucro age, quindi sono autenticati da
 esso, e sono l'unica autorità sul riuso. `schemaVersion: 1` (fino alla 0.4.0)
 non attesta nulla e non viene mai riusato.
-Destinatari: `scrypt` (passphrase) e/o `age1…` X25519.
+Destinatari: `scrypt` (passphrase) e/o chiave age `age1…` X25519 o
+`age1pq1…` ibrida post-quantum.
 Se la cifratura è attiva, senza passphrase o chiave privata il backup è
 **irrecuperabile**.
 

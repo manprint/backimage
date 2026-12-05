@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"filippo.io/age"
 )
@@ -18,10 +19,10 @@ var ErrWrongPassphrase = errors.New("wrong passphrase or key")
 // Recipients describes who can open the backup.
 type Recipients struct {
 	Passphrase []byte   // optional; when set, an age scrypt recipient is added
-	AgeKeys    []string // optional; "age1..." X25519 public keys
+	AgeKeys    []string // optional; "age1..." X25519 or "age1pq1..." hybrid public keys
 }
 
-// Identity is either a passphrase or an age X25519 identity.
+// Identity is either a passphrase or an age identity (X25519 or hybrid).
 type Identity struct {
 	Passphrase []byte
 	AgeKeyFile string // path to a file containing "AGE-SECRET-KEY-1-..."
@@ -56,11 +57,20 @@ func WrapKeys(w io.Writer, km *KeyMaterial, rcpt Recipients) error {
 	if len(rcpt.AgeKeys) > 1 {
 		return errors.New("multiple age keys: not supported in one file")
 	}
-	r, err := age.ParseX25519Recipient(rcpt.AgeKeys[0])
+	r, err := parseRecipient(rcpt.AgeKeys[0])
 	if err != nil {
 		return fmt.Errorf("age recipient: %w", err)
 	}
 	return encryptTo(w, km, r)
+}
+
+// parseRecipient accepts post-quantum hybrid keys ("age1pq1...") and, for
+// compatibility with existing key pairs, classic X25519 keys ("age1...").
+func parseRecipient(s string) (age.Recipient, error) {
+	if strings.HasPrefix(s, "age1pq1") {
+		return age.ParseHybridRecipient(s)
+	}
+	return age.ParseX25519Recipient(s) //nolint:staticcheck // X25519 kept for existing key pairs; hybrid keys handled above
 }
 
 func encryptTo(w io.Writer, km *KeyMaterial, rcpt age.Recipient) error {

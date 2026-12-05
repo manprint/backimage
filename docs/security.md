@@ -24,7 +24,7 @@ riduce la superficie di attacco laterale via side-channel di lunghezza.
 | DEK (256 bit) | `crypto/rand`, una per backup; riusata solo da `--dedup` quando il **materiale avvolto** attesta la stessa epoca dell'envelope e la modalità convergente | AES-256-GCM per ogni chunk |
 | NonceKey (256 bit) | `crypto/rand`, insieme alla DEK | HMAC-SHA256 per derivazione nonce convergenti |
 | Wrap (age scrypt) | passphrase utente (`backimage genpass`) | scrypt 2^18 (age); unwrap una tantum, mai per chunk |
-| Wrap (age X25519) | coppia di chiavi utente | `keys.age` |
+| Wrap (age X25519 o ibrida post-quantum ML-KEM-768+X25519) | coppia di chiavi utente | `keys.age` |
 
 Il DEK NON viene mai derivato dalla passphrase (nessuna derivazione onerosa per
 chunk); viene generato e avvolto. La perdita dell'identity/una delle due chiavi
@@ -583,10 +583,16 @@ La mappatura completa è in `internal/cli/errors.go` (`Kind` → codice):
 
 ## Note implementative
 
-- age v1.3.1 non mixa scrypt + X25519 nello stesso file (crittografo
+- age non mixa scrypt + chiavi pubbliche nello stesso file (crittografo
   li tratta separatamente): il CLI produce DUE key file `keys.age`
-  (X25519) + `keys.pass.age` (scrypt) con lo stesso KeyMaterial;
+  (chiave age) + `keys.pass.age` (scrypt) con lo stesso KeyMaterial;
   `WrapKeys` rifiuta recipient misti.
+- Da age v1.4.0 `--recipient` accetta sia chiavi X25519 (`age1…`) sia
+  chiavi ibride post-quantum (`age1pq1…`, generate con `age-keygen -pq`).
+  X25519 resta supportato per le coppie esistenti ma non protegge da un
+  avversario che registra oggi e decifra con un computer quantistico: per
+  nuovi backup preferire le chiavi ibride. `--identity` legge entrambi i
+  formati (`AGE-SECRET-KEY-1…` e `AGE-SECRET-KEY-PQ-1…`).
 - `pkg/crypt` dipende SOLO da stdlib + `filippo.io/age` + `golang.org/x/term`
   (no import on circolari): il self-extract può usarlo direttamente.
 - Messaggi di errore: messaggio unico `wrong passphrase or key` anche per file

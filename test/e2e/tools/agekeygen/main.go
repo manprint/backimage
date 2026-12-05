@@ -21,7 +21,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "usage: agekeygen IDENTITY_FILE")
 		os.Exit(2)
 	}
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "agekeygen:", err)
 		os.Exit(1)

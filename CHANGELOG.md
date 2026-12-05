@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.5] - 2026-12-05
+
+Aggiornamento di dipendenze: nessuna modifica al formato né agli exit code.
+Toolchain invariata (`go1.27.4`, golangci-lint v2.15.0, govulncheck v1.10.0,
+protoc 36.2 e protoc-gen-go v1.36.12 sono le ultime).
+
+- **Chiavi age post-quantum.** `filippo.io/age` 1.3.2 → 1.4.0. `--recipient`
+  accetta ora anche chiavi ibride post-quantum `age1pq1…` (ML-KEM-768 +
+  X25519, `age-keygen -pq`) oltre alle X25519 `age1…`, che restano
+  supportate per le coppie esistenti; `--identity` legge entrambi i formati.
+- **Compressione.** `pierrec/lz4/v4` 4.1.34 → 4.1.35, `ulikunitz/xz`
+  0.5.17 → 0.5.18: output byte-identico (pin invariati), nessun ricarico
+  `--dedup`.
+- **Dipendenze indirette.** `golang.org/x/crypto` 0.60.0,
+  `go.opentelemetry.io/otel*` 1.48.0, `otelhttp` 0.73.0.
+
 ## [0.7.4] - 2026-11-26
 
 Aggiornamento di dipendenze, immagini base e workflow: nessuna modifica al
@@ -1764,7 +1780,7 @@ percorso di chiamata da backimage le raggiunge:
   letta dalle annotazioni dell'index o dal manifest/config di un figlio, e
   `BuildIndex` replica le annotazioni sull'index per i backup futuri.
 
-## [Unreleased]
+## [0.7.5] - 2026-12-05
 
 ### Added
 

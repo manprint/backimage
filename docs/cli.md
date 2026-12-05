@@ -13,13 +13,13 @@ backimage archives, compresses, encrypts and stores your files inside a multi-ar
 ### Options
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-  -h, --help                   help for backimage
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+  -h, --help[=true|false]       help for backimage
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -71,66 +71,66 @@ backimage backup <PATH...> --repo IMAGE [flags]
 ### Options
 
 ```
-      --age-identity string        age identity file used to reuse a deduplication key
-      --allow-degraded             continue despite unreadable files
-      --auth-token string          pre-shared remote authentication token
-      --auth-token-file string     read the remote authentication token from a file
-      --compression string         layer codec: zstd|gzip|xz|lz4|none (xz and lz4 require --runnable=false) (default "zstd")
-      --compression-level int      codec compression level; 0 = codec default, higher = smaller and slower
-      --created string             fixed image creation time in RFC3339, e.g. 2026-08-10T03:15:00Z (reproducible builds)
-      --dedup                      enable content-defined incremental deduplication (reveals chunk equality)
-      --dedup-chunk-avg string     advanced CDC average chunk size, e.g. 1MiB (default: codec choice)
-      --dedup-chunk-max string     advanced CDC maximum chunk size, e.g. 4MiB (default: codec choice)
-      --dedup-chunk-min string     advanced CDC minimum chunk size, e.g. 256KiB (default: codec choice)
-      --dedup-polynomial string    advanced Rabin polynomial (0x...) for CDC
-      --dry-run                    print the plan and exit without writing
-      --encrypt                    encrypt chunks (default) (default true)
-      --exclude strings            glob pattern to exclude (repeatable)
-      --forward-static-token       send the registry credential to the remote server even when it is not a limited delegation (the server receives the whole account)
-  -h, --help                       help for backup
-      --jobs int                   number of concurrent blob uploads (default 3)
-      --local-repo                 output to the Docker daemon instead of a registry
-      --max-layer-size string      target size of each OCI layer, e.g. 512MiB, 2GiB; at least 16MiB (a smaller value is raised, with a warning) (default "1GiB")
-      --no-encrypt                 disable encryption (exclusive with --encrypt)
-      --no-metadata                omit source paths from labels
-      --numeric-owner              do not resolve user/group names
-      --one-file-system            do not cross mount points
-      --output string              registry|daemon|oci-layout|tar (default "registry")
-      --output-path string         destination for oci-layout/tar
-      --passphrase-file string     read the passphrase from the first line of a file
-      --passphrase-stdin           read the passphrase from the first line of stdin
-      --password string            passphrase (visible in shell history and process listings)
-      --platform strings           self-extract platforms (repeatable) (default [linux/amd64,linux/arm64])
-      --recipient strings          age public key (repeatable)
-      --remote string              delegate the backup to a remote backimage server, HOST:PORT
-      --remote-mode string         stream: the server runs the whole pipeline (default); layers: legacy client-side pipeline (default "stream")
-      --repo string                target repository without a tag, e.g. ghcr.io/me/dumps (required)
-      --resume                     resume from the checkpoint if present (default true)
-      --rotate-key                 generate fresh key material instead of reusing the previous one (re-uploads every blob once)
-      --runnable                   build runnable images (false allows non-standard codecs) (default true)
-      --server-side-compress       deprecated alias of --remote-mode stream (already the default)
-      --tag string                 tag to publish; combine with --timestamp for one tag per run (default "latest")
-      --temp-dir string            spool directory (default $TMPDIR)
-      --timestamp                  append a UTC timestamp to --tag, e.g. daily-20260810T031500Z
-      --timestamp-format string    Go time layout used by --timestamp (reference date 2006-01-02 15:04:05) (default "20060102T150405Z")
-      --tls-ca string              PEM CA bundle for the remote server
-      --tls-cert string            PEM client certificate for mTLS
-      --tls-key string             PEM client private key for mTLS
-      --tls-pin string             remote server certificate SHA-256 fingerprint, hex only (drop the SHA256: prefix printed by the server)
-      --udp                        use QUIC instead of TCP for --remote
-      --upload-chunk-size string   split each blob upload into HTTP chunks of this size, e.g. 32MiB; 0 sends one request per blob (fastest, use a value only for a registry that refuses large bodies) (default "0")
-      --verify-after-push string   read back the published image: quick (blob and manifest digests, no download), full (re-download every layer and recompute each stored digest), off; with --remote the receiver publishes and always reads back quick (default "quick")
+      --age-identity string                 age identity file used to reuse a deduplication key
+      --allow-degraded[=true|false]         continue despite unreadable files
+      --auth-token string                   pre-shared remote authentication token
+      --auth-token-file string              read the remote authentication token from a file
+      --compression string                  layer codec: zstd|gzip|xz|lz4|none (xz and lz4 require --runnable=false) (default "zstd")
+      --compression-level int               codec compression level; 0 = codec default, higher = smaller and slower
+      --created string                      fixed image creation time in RFC3339, e.g. 2026-08-10T03:15:00Z (reproducible builds)
+      --dedup[=true|false]                  enable content-defined incremental deduplication (reveals chunk equality)
+      --dedup-chunk-avg string              advanced CDC average chunk size, e.g. 1MiB (default: codec choice)
+      --dedup-chunk-max string              advanced CDC maximum chunk size, e.g. 4MiB (default: codec choice)
+      --dedup-chunk-min string              advanced CDC minimum chunk size, e.g. 256KiB (default: codec choice)
+      --dedup-polynomial string             advanced Rabin polynomial (0x...) for CDC
+      --dry-run[=true|false]                print the plan and exit without writing
+      --encrypt[=true|false]                encrypt chunks (default) (default true)
+      --exclude strings                     glob pattern to exclude (repeatable)
+      --forward-static-token[=true|false]   send the registry credential to the remote server even when it is not a limited delegation (the server receives the whole account)
+  -h, --help[=true|false]                   help for backup
+      --jobs int                            number of concurrent blob uploads (default 3)
+      --local-repo[=true|false]             output to the Docker daemon instead of a registry
+      --max-layer-size string               target size of each OCI layer, e.g. 512MiB, 2GiB; at least 16MiB (a smaller value is raised, with a warning) (default "1GiB")
+      --no-encrypt[=true|false]             disable encryption (exclusive with --encrypt)
+      --no-metadata[=true|false]            omit source paths from labels
+      --numeric-owner[=true|false]          do not resolve user/group names
+      --one-file-system[=true|false]        do not cross mount points
+      --output string                       registry|daemon|oci-layout|tar (default "registry")
+      --output-path string                  destination for oci-layout/tar
+      --passphrase-file string              read the passphrase from the first line of a file
+      --passphrase-stdin[=true|false]       read the passphrase from the first line of stdin
+      --password string                     passphrase (visible in shell history and process listings)
+      --platform strings                    self-extract platforms (repeatable) (default [linux/amd64,linux/arm64])
+      --recipient strings                   age public key, X25519 (age1...) or post-quantum hybrid (age1pq1...) (repeatable)
+      --remote string                       delegate the backup to a remote backimage server, HOST:PORT
+      --remote-mode string                  stream: the server runs the whole pipeline (default); layers: legacy client-side pipeline (default "stream")
+      --repo string                         target repository without a tag, e.g. ghcr.io/me/dumps (required)
+      --resume[=true|false]                 resume from the checkpoint if present (default true)
+      --rotate-key[=true|false]             generate fresh key material instead of reusing the previous one (re-uploads every blob once)
+      --runnable[=true|false]               build runnable images (false allows non-standard codecs) (default true)
+      --server-side-compress[=true|false]   deprecated alias of --remote-mode stream (already the default)
+      --tag string                          tag to publish; combine with --timestamp for one tag per run (default "latest")
+      --temp-dir string                     spool directory (default $TMPDIR)
+      --timestamp[=true|false]              append a UTC timestamp to --tag, e.g. daily-20260810T031500Z
+      --timestamp-format string             Go time layout used by --timestamp (reference date 2006-01-02 15:04:05) (default "20060102T150405Z")
+      --tls-ca string                       PEM CA bundle for the remote server
+      --tls-cert string                     PEM client certificate for mTLS
+      --tls-key string                      PEM client private key for mTLS
+      --tls-pin string                      remote server certificate SHA-256 fingerprint, hex only (drop the SHA256: prefix printed by the server)
+      --udp[=true|false]                    use QUIC instead of TCP for --remote
+      --upload-chunk-size string            split each blob upload into HTTP chunks of this size, e.g. 32MiB; 0 sends one request per blob (fastest, use a value only for a registry that refuses large bodies) (default "0")
+      --verify-after-push string            read back the published image: quick (blob and manifest digests, no download), full (re-download every layer and recompute each stored digest), off; with --remote the receiver publishes and always reads back quick (default "quick")
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -160,18 +160,18 @@ backimage doctor [PATH...] [flags]
 ### Options
 
 ```
-  -h, --help   help for doctor
+  -h, --help[=true|false]   help for doctor
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -201,29 +201,29 @@ backimage find IMAGE PATTERN [flags]
 ### Options
 
 ```
-      --allow-unencrypted        accept an unencrypted backup even when a passphrase or an identity was supplied
-      --cache-size string        maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
-      --expect-digest string     refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
-  -h, --help                     help for find
-      --identity string          age private key file, for a backup encrypted with --recipient
-      --local-repo               read the image from the local Docker daemon instead of a registry
-  -l, --long                     long listing: mode, owner, size and modification time
-      --oci-layout string        read the image from this local OCI layout directory
-      --passphrase-file string   read the backup passphrase from this file (first line)
-      --passphrase-stdin         read the backup passphrase from stdin (first line)
-      --password ps              backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
-      --platform string          platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
+      --allow-unencrypted[=true|false]   accept an unencrypted backup even when a passphrase or an identity was supplied
+      --cache-size string                maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
+      --expect-digest string             refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
+  -h, --help[=true|false]                help for find
+      --identity string                  age private key file, for a backup encrypted with --recipient
+      --local-repo[=true|false]          read the image from the local Docker daemon instead of a registry
+  -l, --long[=true|false]                long listing: mode, owner, size and modification time
+      --oci-layout string                read the image from this local OCI layout directory
+      --passphrase-file string           read the backup passphrase from this file (first line)
+      --passphrase-stdin[=true|false]    read the backup passphrase from stdin (first line)
+      --password ps                      backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
+      --platform string                  platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -267,22 +267,22 @@ backimage genpass [flags]
 ### Options
 
 ```
-      --ambiguous    also use the look-alike characters l, I, 1, O and 0
-      --count int    how many passphrases to generate (default 1)
-  -h, --help         help for genpass
-      --length int   number of characters (minimum 16) (default 32)
-      --no-symbols   letters and digits only, for fields that reject punctuation
+      --ambiguous[=true|false]    also use the look-alike characters l, I, 1, O and 0
+      --count int                 how many passphrases to generate (default 1)
+  -h, --help[=true|false]         help for genpass
+      --length int                number of characters (minimum 16) (default 32)
+      --no-symbols[=true|false]   letters and digits only, for fields that reject punctuation
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -315,30 +315,30 @@ backimage inspect IMAGE [flags]
 ### Options
 
 ```
-      --allow-unencrypted        accept an unencrypted backup even when a passphrase or an identity was supplied
-      --cache-size string        maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
-      --expect-digest string     refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
-      --files                    also list archived files (decrypts the index: needs the passphrase or age identity)
-  -h, --help                     help for inspect
-      --identity string          age private key file, for a backup encrypted with --recipient
-      --layers                   show per-layer digest, size and chunk count
-      --local-repo               read the image from the local Docker daemon instead of a registry
-      --oci-layout string        read the image from this local OCI layout directory
-      --passphrase-file string   read the backup passphrase from this file (first line)
-      --passphrase-stdin         read the backup passphrase from stdin (first line)
-      --password ps              backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
-      --platform string          platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
+      --allow-unencrypted[=true|false]   accept an unencrypted backup even when a passphrase or an identity was supplied
+      --cache-size string                maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
+      --expect-digest string             refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
+      --files[=true|false]               also list archived files (decrypts the index: needs the passphrase or age identity)
+  -h, --help[=true|false]                help for inspect
+      --identity string                  age private key file, for a backup encrypted with --recipient
+      --layers[=true|false]              show per-layer digest, size and chunk count
+      --local-repo[=true|false]          read the image from the local Docker daemon instead of a registry
+      --oci-layout string                read the image from this local OCI layout directory
+      --passphrase-file string           read the backup passphrase from this file (first line)
+      --passphrase-stdin[=true|false]    read the backup passphrase from stdin (first line)
+      --password ps                      backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
+      --platform string                  platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -366,38 +366,38 @@ backimage listen-remote [flags]
 ### Options
 
 ```
-      --allow-repo strings         repository prefix a client may push to, matched on whole path components, e.g. ghcr.io/team/ (literal, no globs; repeatable; empty = any)
-      --also-tcp                   when using --udp, also listen on TCP at the same address
-      --auth-token string          pre-shared client authentication token
-      --auth-token-file string     read the pre-shared token from a file
-      --bind-address string        address to listen on, HOST:PORT (0.0.0.0 = every interface) (default "0.0.0.0:7575")
-  -h, --help                       help for listen-remote
-      --insecure-no-auth           allow unauthenticated clients (strongly discouraged)
-      --log-format string          diagnostics format: text|json (default "text")
-      --max-bytes string           maximum bytes accepted per session, e.g. 200GiB (0 = unlimited) (default "0")
-      --max-sessions int           maximum concurrent backup sessions; server disk needed is 3 x layer size x sessions (default 4)
-      --metrics-address string     serve /healthz and /metrics on this HOST:PORT (empty = disabled)
-      --push-jobs int              parallel blob uploads per registry push (default 3)
-      --rate-limit string          bytes per second per session, e.g. 80MiB (0 = unlimited) (default "0")
-      --spool                      deprecated: the streaming protocol always spools one layer at a time
-      --tls-ca string              PEM CA bundle used to authenticate mTLS clients
-      --tls-cert string            PEM server certificate
-      --tls-key string             PEM server private key
-      --tls-self-signed            generate a self-signed certificate and print its SHA-256 pin; persisted in --tls-cert/--tls-key or under --work-dir when either is set
-      --udp                        use QUIC instead of TCP
-      --upload-chunk-size string   registry PATCH chunk size, e.g. 32MiB (0 = one request per blob, faster) (default "0")
-      --work-dir string            directory for the per-layer spool of streaming sessions (default $TMPDIR)
+      --allow-repo strings              repository prefix a client may push to, matched on whole path components, e.g. ghcr.io/team/ (literal, no globs; repeatable; empty = any)
+      --also-tcp[=true|false]           when using --udp, also listen on TCP at the same address
+      --auth-token string               pre-shared client authentication token
+      --auth-token-file string          read the pre-shared token from a file
+      --bind-address string             address to listen on, HOST:PORT (0.0.0.0 = every interface) (default "0.0.0.0:7575")
+  -h, --help[=true|false]               help for listen-remote
+      --insecure-no-auth[=true|false]   allow unauthenticated clients (strongly discouraged)
+      --log-format string               diagnostics format: text|json (default "text")
+      --max-bytes string                maximum bytes accepted per session, e.g. 200GiB (0 = unlimited) (default "0")
+      --max-sessions int                maximum concurrent backup sessions; server disk needed is 3 x layer size x sessions (default 4)
+      --metrics-address string          serve /healthz and /metrics on this HOST:PORT (empty = disabled)
+      --push-jobs int                   parallel blob uploads per registry push (default 3)
+      --rate-limit string               bytes per second per session, e.g. 80MiB (0 = unlimited) (default "0")
+      --spool[=true|false]              deprecated: the streaming protocol always spools one layer at a time
+      --tls-ca string                   PEM CA bundle used to authenticate mTLS clients
+      --tls-cert string                 PEM server certificate
+      --tls-key string                  PEM server private key
+      --tls-self-signed[=true|false]    generate a self-signed certificate and print its SHA-256 pin; persisted in --tls-cert/--tls-key or under --work-dir when either is set
+      --udp[=true|false]                use QUIC instead of TCP
+      --upload-chunk-size string        registry PATCH chunk size, e.g. 32MiB (0 = one request per blob, faster) (default "0")
+      --work-dir string                 directory for the per-layer spool of streaming sessions (default $TMPDIR)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -439,23 +439,23 @@ backimage login [REGISTRY] [flags]
 ### Options
 
 ```
-  -h, --help              help for login
-      --list              list the stored logins with provider, registry account and local owner (never the secrets)
-  -p, --password ps       password or token (visible in ps, prefer --password-stdin)
-      --password-stdin    read the password from stdin
-      --token string      ready-made token (alternative to username/password)
-  -u, --username string   registry username
+  -h, --help[=true|false]             help for login
+      --list[=true|false]             list the stored logins with provider, registry account and local owner (never the secrets)
+  -p, --password ps                   password or token (visible in ps, prefer --password-stdin)
+      --password-stdin[=true|false]   read the password from stdin
+      --token string                  ready-made token (alternative to username/password)
+  -u, --username string               registry username
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -488,20 +488,20 @@ backimage logout [REGISTRY] [flags]
 ### Options
 
 ```
-      --all           remove every account stored for the registry
-  -h, --help          help for logout
-      --user string   account to remove when the registry holds several logins
+      --all[=true|false]    remove every account stored for the registry
+  -h, --help[=true|false]   help for logout
+      --user string         account to remove when the registry holds several logins
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -532,31 +532,31 @@ backimage ls IMAGE [PATH] [flags]
 ### Options
 
 ```
-      --allow-unencrypted        accept an unencrypted backup even when a passphrase or an identity was supplied
-      --cache-size string        maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
-      --exclude strings          skip paths matching this glob (repeatable)
-      --expect-digest string     refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
-  -h, --help                     help for ls
-      --identity string          age private key file, for a backup encrypted with --recipient
-      --include strings          list only paths matching this glob, e.g. '**/*.pdf' (repeatable)
-      --local-repo               read the image from the local Docker daemon instead of a registry
-  -l, --long                     long listing: mode, owner, size and modification time
-      --oci-layout string        read the image from this local OCI layout directory
-      --passphrase-file string   read the backup passphrase from this file (first line)
-      --passphrase-stdin         read the backup passphrase from stdin (first line)
-      --password ps              backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
-      --platform string          platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
+      --allow-unencrypted[=true|false]   accept an unencrypted backup even when a passphrase or an identity was supplied
+      --cache-size string                maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
+      --exclude strings                  skip paths matching this glob (repeatable)
+      --expect-digest string             refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
+  -h, --help[=true|false]                help for ls
+      --identity string                  age private key file, for a backup encrypted with --recipient
+      --include strings                  list only paths matching this glob, e.g. '**/*.pdf' (repeatable)
+      --local-repo[=true|false]          read the image from the local Docker daemon instead of a registry
+  -l, --long[=true|false]                long listing: mode, owner, size and modification time
+      --oci-layout string                read the image from this local OCI layout directory
+      --passphrase-file string           read the backup passphrase from this file (first line)
+      --passphrase-stdin[=true|false]    read the backup passphrase from stdin (first line)
+      --password ps                      backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
+      --platform string                  platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -578,18 +578,18 @@ docker.io/me/backups. Credentials come from `backimage login`.
 ### Options
 
 ```
-  -h, --help   help for repo
+  -h, --help[=true|false]   help for repo
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -621,18 +621,18 @@ backimage repo caps REGISTRY [flags]
 ### Options
 
 ```
-  -h, --help   help for caps
+  -h, --help[=true|false]   help for caps
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -690,25 +690,25 @@ backimage repo prune REPO [flags]
 
 ```
       --delete-older-than duration   delete backups older than this age; inverse wording of --keep-within, same rule (units: s, m, h, d (days), w (weeks); e.g. 90m, 12h, 3d, 2w)
-      --dry-run                      list what would be deleted and exit without touching the registry
+      --dry-run[=true|false]         list what would be deleted and exit without touching the registry
       --group-by-regex string        partition tags by the capture group(s) of this regex, e.g. '([a-z]+)_.*'; retention rules then apply independently inside each group (whole-tag match, at least one capture group)
-  -h, --help                         help for prune
+  -h, --help[=true|false]            help for prune
       --keep-last int                keep the N newest backups regardless of age (0 = rule disabled)
       --keep-tag strings             glob pattern of tag names to keep, e.g. 'release-*' (repeatable)
       --keep-within duration         keep backups newer than this age (units: s, m, h, d (days), w (weeks); e.g. 90m, 12h, 3d, 2w)
       --tag-regex string             restrict the operation to tag names matching this regex; the pattern must match the whole tag, and non-matching tags are never touched
-      --yes                          required to actually delete: without it the command refuses to run
+      --yes[=true|false]             required to actually delete: without it the command refuses to run
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -736,20 +736,20 @@ backimage repo rm REPO:TAG|REPO@DIGEST [flags]
 ### Options
 
 ```
-      --force   delete the manifest even when other tags point at it (they are removed too)
-  -h, --help    help for rm
-      --yes     required to actually delete: without it the command refuses to run
+      --force[=true|false]   delete the manifest even when other tags point at it (they are removed too)
+  -h, --help[=true|false]    help for rm
+      --yes[=true|false]     required to actually delete: without it the command refuses to run
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -775,18 +775,18 @@ backimage repo stats REPO [flags]
 ### Options
 
 ```
-  -h, --help   help for stats
+  -h, --help[=true|false]   help for stats
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -825,19 +825,19 @@ backimage repo tags REPO [flags]
 
 ```
       --group-by-regex string   partition tags by the capture group(s) of this regex, e.g. '([a-z]+)_.*'; retention rules then apply independently inside each group (whole-tag match, at least one capture group)
-  -h, --help                    help for tags
+  -h, --help[=true|false]       help for tags
       --tag-regex string        restrict the operation to tag names matching this regex; the pattern must match the whole tag, and non-matching tags are never touched
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -877,44 +877,44 @@ backimage restore [IMAGE] [flags]
 ### Options
 
 ```
-      --allow-unencrypted        accept an unencrypted backup even when a passphrase or an identity was supplied
-      --cache-size string        maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
-      --continue                 do not stop at the first damaged chunk: restore every entry that verifies and report the ones lost
-      --cpus int                 maximum CPUs used for decompression and decryption (default: half the available CPUs) (default 8)
-  -C, --destination string       directory the files are extracted into (with -x) (default ".")
-      --exclude strings          skip paths matching this glob (repeatable)
-      --expect-digest string     refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
-  -x, --extract                  extract the files into --destination instead of writing a tar
-  -h, --help                     help for restore
-      --identity string          age private key file, for a backup encrypted with --recipient
-      --include strings          restore only paths matching this glob, e.g. '**/*.pdf' (repeatable)
-      --jobs int                 number of concurrent layer downloads (default 3)
-      --local-repo               read the image from the local Docker daemon instead of a registry
-      --no-preserve-owner        restore files as the current user instead of the archived owner
-      --no-preserve-xattrs       do not restore extended attributes
-      --no-verify                skip the plaintext chunk digest check (faster, unsafe)
-      --oci-layout string        read the image from this local OCI layout directory
-  -o, --output string            write the archive to this tar file; - means stdout
-      --overwrite                allow writing over an existing tar file or a non-empty destination
-      --passphrase-file string   read the backup passphrase from this file (first line)
-      --passphrase-stdin         read the backup passphrase from stdin (first line)
-      --password ps              backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
-      --platform string          platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
-      --remove-local-image       with --local-repo: delete the image from the Docker daemon once the restore reproduced it 1:1 (kept after any difference, with or without --strict)
-      --repo string              image reference (alias for positional IMAGE)
-      --strict                   abort the extraction when a metadata operation is refused, instead of degrading and reporting it; the few losses that cannot be prevented on the destination (extended attributes the filesystem refuses outright, trusted.* without CAP_SYS_ADMIN) do not stop the run but make it exit 8
-      --strip-components int     drop this many leading path components from each restored path (like tar)
+      --allow-unencrypted[=true|false]    accept an unencrypted backup even when a passphrase or an identity was supplied
+      --cache-size string                 maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
+      --continue[=true|false]             do not stop at the first damaged chunk: restore every entry that verifies and report the ones lost
+      --cpus int                          maximum CPUs used for decompression and decryption (default: half the available CPUs) (default 8)
+  -C, --destination string                directory the files are extracted into (with -x) (default ".")
+      --exclude strings                   skip paths matching this glob (repeatable)
+      --expect-digest string              refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
+  -x, --extract[=true|false]              extract the files into --destination instead of writing a tar
+  -h, --help[=true|false]                 help for restore
+      --identity string                   age private key file, for a backup encrypted with --recipient
+      --include strings                   restore only paths matching this glob, e.g. '**/*.pdf' (repeatable)
+      --jobs int                          number of concurrent layer downloads (default 3)
+      --local-repo[=true|false]           read the image from the local Docker daemon instead of a registry
+      --no-preserve-owner[=true|false]    restore files as the current user instead of the archived owner
+      --no-preserve-xattrs[=true|false]   do not restore extended attributes
+      --no-verify[=true|false]            skip the plaintext chunk digest check (faster, unsafe)
+      --oci-layout string                 read the image from this local OCI layout directory
+  -o, --output string                     write the archive to this tar file; - means stdout
+      --overwrite[=true|false]            allow writing over an existing tar file or a non-empty destination
+      --passphrase-file string            read the backup passphrase from this file (first line)
+      --passphrase-stdin[=true|false]     read the backup passphrase from stdin (first line)
+      --password ps                       backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
+      --platform string                   platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
+      --remove-local-image[=true|false]   with --local-repo: delete the image from the Docker daemon once the restore reproduced it 1:1 (kept after any difference, with or without --strict)
+      --repo string                       image reference (alias for positional IMAGE)
+      --strict[=true|false]               abort the extraction when a metadata operation is refused, instead of degrading and reporting it; the few losses that cannot be prevented on the destination (extended attributes the filesystem refuses outright, trusted.* without CAP_SYS_ADMIN) do not stop the run but make it exit 8
+      --strip-components int              drop this many leading path components from each restored path (like tar)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -945,30 +945,30 @@ backimage verify IMAGE [flags]
 ### Options
 
 ```
-      --allow-unencrypted        accept an unencrypted backup even when a passphrase or an identity was supplied
-      --cache-size string        maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
-      --continue                 do not stop at the first integrity error: report them all
-      --expect-digest string     refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
-  -h, --help                     help for verify
-      --identity string          age private key file, for a backup encrypted with --recipient
-      --local-repo               read the image from the local Docker daemon instead of a registry
-      --oci-layout string        read the image from this local OCI layout directory
-      --passphrase-file string   read the backup passphrase from this file (first line)
-      --passphrase-stdin         read the backup passphrase from stdin (first line)
-      --password ps              backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
-      --platform string          platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
-      --quick                    check public metadata and layer digests only, without downloading the data layers
+      --allow-unencrypted[=true|false]   accept an unencrypted backup even when a passphrase or an identity was supplied
+      --cache-size string                maximum size of the downloaded-layer cache, e.g. 512MiB, 4GiB (0 disables it) (default "2GiB")
+      --continue[=true|false]            do not stop at the first integrity error: report them all
+      --expect-digest string             refuse the image unless it resolves to this digest, e.g. sha256:… (obtain it out of band: a digest read from the same image proves nothing)
+  -h, --help[=true|false]                help for verify
+      --identity string                  age private key file, for a backup encrypted with --recipient
+      --local-repo[=true|false]          read the image from the local Docker daemon instead of a registry
+      --oci-layout string                read the image from this local OCI layout directory
+      --passphrase-file string           read the backup passphrase from this file (first line)
+      --passphrase-stdin[=true|false]    read the backup passphrase from stdin (first line)
+      --password ps                      backup passphrase inline (visible in shell history and in ps: prefer --passphrase-file)
+      --platform string                  platform variant to read from the multi-arch image, OS/ARCH (default "linux/amd64")
+      --quick[=true|false]               check public metadata and layer digests only, without downloading the data layers
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO
@@ -987,18 +987,18 @@ backimage version [flags]
 ### Options
 
 ```
-  -h, --help   help for version
+  -h, --help[=true|false]   help for version
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string          config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
-      --json                   structured JSON output on stdout
-      --no-color               disable ANSI colors (auto-detected)
-  -q, --quiet                  suppress progress output
-      --registry-user string   login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
-  -v, --verbose count          log verbosity (repeat: -v debug, -vv trace)
+      --config string           config file (default $XDG_CONFIG_HOME/backimage/config.yaml)
+      --json[=true|false]       structured JSON output on stdout
+      --no-color[=true|false]   disable ANSI colors (auto-detected)
+  -q, --quiet[=true|false]      suppress progress output
+      --registry-user string    login to use when a registry holds several accounts (default: the repository namespace); none forces an unauthenticated request
+  -v, --verbose count           log verbosity (repeat: -v debug, -vv trace)
 ```
 
 ### SEE ALSO

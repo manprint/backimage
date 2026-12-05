@@ -200,7 +200,7 @@ func TestPipelineTarRecipientAndTempCleanup(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(tree, "secret.txt"), []byte(strings.Repeat("secret", 1000)), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	if err != nil {
 		t.Fatal(err)
 	}

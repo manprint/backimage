@@ -672,6 +672,14 @@ verdi, `deps-check`, `docs-check` ed e2e 10 verdi. `make check` completo non
 eseguito: `golangci-lint` e la toolchain protobuf non sono installati in questa
 sandbox.
 
+Aggiornamento 2026-12-05 (release 0.7.5): `filippo.io/age` 1.4.0 (`--recipient`
+accetta X25519 `age1…` e ibride post-quantum `age1pq1…`, `parseRecipient` in
+`pkg/crypt/keyfile.go`; le API X25519 sono deprecate e i loro usi voluti
+portano `//nolint:staticcheck` motivato), `lz4` 4.1.35, `xz` 0.5.18 (pin
+invariati), `x/crypto` 0.60.0, otel 1.48.0. `docs/cli.md` rigenerato: il
+rendering bool di pflag 1.1.0 lo faceva già divergere su HEAD. `make check`
+verde con proto-check in SKIP (protoc assente).
+
 ## Documentazione autorevole
 
 - `README.md`: guida utente completa ed esempi operativi;

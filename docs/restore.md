@@ -94,7 +94,8 @@ restore.
 
 `--identity` accetta il file identità nel formato che `age-keygen -o key.txt`
 produce, righe di commento comprese; il file deve contenere almeno una chiave
-segreta X25519.
+segreta X25519 (`AGE-SECRET-KEY-1…`) o ibrida post-quantum
+(`AGE-SECRET-KEY-PQ-1…`, da `age-keygen -pq`).
 
 Fornire `--passphrase-file`, `--passphrase-stdin`, `--password`, `--identity`
 oppure `BACKIMAGE_PASSPHRASE` significa dire «questo backup è cifrato». Dalla

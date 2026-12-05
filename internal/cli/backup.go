@@ -175,7 +175,7 @@ func newBackupCommand() *cobra.Command {
 	f.String("passphrase-file", "", "read the passphrase from the first line of a file")
 	f.Bool("passphrase-stdin", false, "read the passphrase from the first line of stdin")
 	f.String("password", "", "passphrase (visible in shell history and process listings)")
-	f.StringSlice("recipient", nil, "age public key (repeatable)")
+	f.StringSlice("recipient", nil, "age public key, X25519 (age1...) or post-quantum hybrid (age1pq1...) (repeatable)")
 	f.String("age-identity", "", "age identity file used to reuse a deduplication key")
 	f.Bool("dedup", false, "enable content-defined incremental deduplication (reveals chunk equality)")
 	f.String("dedup-chunk-min", "", "advanced CDC minimum chunk size, e.g. 256KiB (default: codec choice)")

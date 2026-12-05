@@ -49,26 +49,66 @@ func TestWrapUnwrapWrongPassphrase(t *testing.T) {
 	}
 }
 
+type testAgeIdentity interface {
+	age.Identity
+	String() string
+}
+
+// TestWrapUnwrapAgeKey covers both recipient kinds: legacy X25519 key pairs
+// keep working and post-quantum hybrid ("age1pq1...") keys are accepted.
 func TestWrapUnwrapAgeKey(t *testing.T) {
-	km := newTestKM(t)
-	id, err := age.GenerateX25519Identity()
-	if err != nil {
-		t.Fatal(err)
+	cases := []struct {
+		name string
+		gen  func() (testAgeIdentity, string, error)
+	}{
+		{"x25519", func() (testAgeIdentity, string, error) {
+			id, err := age.GenerateX25519Identity() //nolint:staticcheck // legacy key pairs must keep working
+			if err != nil {
+				return nil, "", err
+			}
+			return id, id.Recipient().String(), nil
+		}},
+		{"hybrid", func() (testAgeIdentity, string, error) {
+			id, err := age.GenerateHybridIdentity()
+			if err != nil {
+				return nil, "", err
+			}
+			return id, id.Recipient().String(), nil
+		}},
 	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			km := newTestKM(t)
+			id, rcpt, err := tc.gen()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.name == "hybrid" && !strings.HasPrefix(rcpt, "age1pq1") {
+				t.Fatalf("unexpected hybrid recipient prefix: %.10s", rcpt)
+			}
+			var buf bytes.Buffer
+			if err := WrapKeys(&buf, km, Recipients{AgeKeys: []string{rcpt}}); err != nil {
+				t.Fatal(err)
+			}
+			keyFile := filepath.Join(t.TempDir(), "identity.txt")
+			if err := os.WriteFile(keyFile, []byte(id.String()), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			got, err := UnwrapKeys(&buf, Identity{AgeKeyFile: keyFile})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(got.DEK, km.DEK) {
+				t.Fatal("key material mismatch after age unwrap")
+			}
+		})
+	}
+}
+
+func TestWrapKeysRejectsMalformedHybridRecipient(t *testing.T) {
 	var buf bytes.Buffer
-	if err := WrapKeys(&buf, km, Recipients{AgeKeys: []string{id.Recipient().String()}}); err != nil {
-		t.Fatal(err)
-	}
-	keyFile := filepath.Join(t.TempDir(), "identity.txt")
-	if err := os.WriteFile(keyFile, []byte(id.String()), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	got, err := UnwrapKeys(&buf, Identity{AgeKeyFile: keyFile})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(got.DEK, km.DEK) {
-		t.Fatal("key material mismatch after age unwrap")
+	if err := WrapKeys(&buf, newTestKM(t), Recipients{AgeKeys: []string{"age1pq1invalid"}}); err == nil {
+		t.Fatal("malformed hybrid recipient accepted")
 	}
 }
 
@@ -79,7 +119,7 @@ func TestWrapUnwrapAgeKey(t *testing.T) {
 // somebody had hand-trimmed.
 func TestUnwrapAcceptsAnAgeKeygenFile(t *testing.T) {
 	km := newTestKM(t)
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,7 +146,7 @@ func TestUnwrapAcceptsAnAgeKeygenFile(t *testing.T) {
 // turn a file that carries no key into a silent failure somewhere later.
 func TestUnwrapRejectsAnIdentityFileWithoutAKey(t *testing.T) {
 	km := newTestKM(t)
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +165,7 @@ func TestUnwrapRejectsAnIdentityFileWithoutAKey(t *testing.T) {
 
 func TestWrapMixedRecipientsErrors(t *testing.T) {
 	km := newTestKM(t)
-	id, _ := age.GenerateX25519Identity()
+	id, _ := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	var buf bytes.Buffer
 	err := WrapKeys(&buf, km, Recipients{Passphrase: []byte("p"), AgeKeys: []string{id.Recipient().String()}})
 	if !errors.Is(err, ErrMixedRecipients) {
@@ -207,7 +247,7 @@ func hexval(c byte) byte {
 
 func TestWrapKeysErrors(t *testing.T) {
 	km := newTestKM(t)
-	id, _ := age.GenerateX25519Identity()
+	id, _ := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	if err := WrapKeys(io.Discard, km, Recipients{AgeKeys: []string{id.Recipient().String(), id.Recipient().String()}}); err == nil {
 		t.Fatal("multiple age keys must error")
 	}
@@ -279,7 +319,7 @@ func TestUnwrapKeysBadIdentityFile(t *testing.T) {
 
 func TestWrapWrongPassFile(t *testing.T) {
 	km := newTestKM(t)
-	id, _ := age.GenerateX25519Identity()
+	id, _ := age.GenerateX25519Identity() //nolint:staticcheck // covers the legacy X25519 key format
 	keyFile := filepath.Join(t.TempDir(), "id.txt")
 	os.WriteFile(keyFile, []byte(id.String()), 0o600)
 	var buf bytes.Buffer

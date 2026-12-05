@@ -57,7 +57,7 @@ type Config struct {
 	// (crypt.ReadPassphraseAll). They are only tried on the key file of the
 	// --dedup reference, never used to seal; the pipeline wipes them.
 	PassphraseFallbacks func() [][]byte
-	Recipients          []string // age X25519 public keys
+	Recipients          []string // age public keys: X25519 or hybrid (age1pq1...)
 	// Dedup enables CDC, content-defined layer boundaries and convergent
 	// encryption. It is deliberately opt-in because it reveals chunk equality.
 	Dedup       bool

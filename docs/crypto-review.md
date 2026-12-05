@@ -48,7 +48,7 @@ esterne usate nella loro modalità documentata.
 | Cifratura dei blob | AES-256-GCM (`crypto/cipher`, `NewGCM`) | chiave 32 B, nonce 12 B, tag 16 B |
 | Derivazione del nonce convergente | HMAC-SHA256 troncato | chiave 32 B (`NonceKey`), output 12 B |
 | Nonce in modalità normale | `crypto/rand` | 12 B per blob |
-| Avvolgimento del materiale di chiave | age v1 (`filippo.io/age`) | destinatario scrypt (`N=2^18, r=8, p=1`) oppure X25519 |
+| Avvolgimento del materiale di chiave | age v1 (`filippo.io/age`) | destinatario scrypt (`N=2^18, r=8, p=1`) oppure X25519 o ibrido ML-KEM-768+X25519 (age ≥ v1.4.0) |
 | Digest di contenuto e metadati | SHA-256 | — |
 
 Nessuna primitiva è implementata in questo repository: sono la libreria
