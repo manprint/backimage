@@ -140,8 +140,8 @@ var goldenCompressed = map[string]string{
 	"zstd/2/zeros-4096":     "3f6eb289782a5e7edc82aae9f37d424a6fe76171fc0ee720459c931071391e40",
 	"zstd/4/noise-1048576":  "2ea0659ac52388fb7919c659eda3b8e330a56122f3f6bda01c293eb326b62737",
 	"zstd/4/noise-4096":     "25fe655355d37dad452781e2857d7f721997bec9f127a5f2230d2865bf0412d3",
-	"zstd/4/text-1048576":   "a95bd8a73a3f14c93421cc90f165e3c725986000fd75c95f214fcd34bd07f9b6",
-	"zstd/4/text-4096":      "3c38179f3867592cb15c237e8efb03725fb45ffd2db5f0123c75bd2c74e74b92",
+	"zstd/4/text-1048576":   "53b419cdd85877f043a966c0e79e9c974dbe78d621b18d880a6fe874581c7d17",
+	"zstd/4/text-4096":      "edf554468be6f6fa5c51ddc1bb7d5fe4b19bc3eb491a37ab3925d27e162c6988",
 	"zstd/4/zeros-1048576":  "c86cf7bfca49b446d0d0806e0a2ecf1c069526345eb76ca63d6a28e93e30e880",
 	"zstd/4/zeros-4096":     "3f6eb289782a5e7edc82aae9f37d424a6fe76171fc0ee720459c931071391e40",
 }
@@ -150,7 +150,7 @@ var goldenCompressed = map[string]string{
 // records. Bumping klauspost/compress must update it in the same change set,
 // even when the output happens to stay byte-identical: the upgrade still has
 // to be reviewed for the one-time --dedup reload documented in the CHANGELOG.
-const pinnedCompressVersion = "v1.20.5"
+const pinnedCompressVersion = "v1.21.0"
 
 // TestGoldenPinsMatchDependencyVersion closes the gap in the byte check: a
 // library can change its encoder internals without changing these particular

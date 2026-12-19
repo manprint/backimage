@@ -437,10 +437,10 @@ corrente, non un elenco file obsoleto nel piano.
 
 Requisiti base:
 
-- Go 1.27 o superiore, con `toolchain go1.27.4` come minimo pinzato in `go.mod`;
-- `golangci-lint` v2.15.0 in `$HOME/go/bin/golangci-lint` (la configurazione è sullo schema v2; un binario della serie 1 non la sa leggere e `make lint` lo rifiuta prima di partire; il controllo accetta la versione con o senza la `v` iniziale). Va compilato con un Go non più vecchio di quello del modulo, come in CI: compilato con la 1.26 non sa leggere la standard library della 1.27 e riempie il rapporto di falsi `typecheck`. Un binario installato altrove si passa con `make lint GOLANGCI=/percorso/golangci-lint`;
-- `govulncheck` v1.10.0, pinzato in `.github/workflows/ci.yml` e `.github/workflows/release.yml`; il `Makefile` lo invoca senza pin;
-- `protoc` 36.2 e `protoc-gen-go` v1.36.12 per `proto-check`, la stessa versione del runtime `google.golang.org/protobuf` in `go.mod`. Con la v1.34.2 il file generato dipendeva dal Go con cui era compilato il plugin (un commento cambiava fra 1.26 e 1.27): la v1.36.12 produce gli stessi byte con entrambe;
+- Go 1.27 o superiore, con `toolchain go1.27.5` come minimo pinzato in `go.mod`;
+- `golangci-lint` v2.16.0 in `$HOME/go/bin/golangci-lint` (la configurazione è sullo schema v2; un binario della serie 1 non la sa leggere e `make lint` lo rifiuta prima di partire; il controllo accetta la versione con o senza la `v` iniziale). Va compilato con un Go non più vecchio di quello del modulo, come in CI: compilato con la 1.26 non sa leggere la standard library della 1.27 e riempie il rapporto di falsi `typecheck`. Un binario installato altrove si passa con `make lint GOLANGCI=/percorso/golangci-lint`;
+- `govulncheck` v1.11.0, pinzato in `.github/workflows/ci.yml` e `.github/workflows/release.yml`; il `Makefile` lo invoca senza pin;
+- `protoc` 37.1 e `protoc-gen-go` v1.36.12 per `proto-check`, la stessa versione del runtime `google.golang.org/protobuf` in `go.mod`. Con la v1.34.2 il file generato dipendeva dal Go con cui era compilato il plugin (un commento cambiava fra 1.26 e 1.27): la v1.36.12 produce gli stessi byte con entrambe;
 - Docker e QEMU solo per e2e/cross-arch;
 - CGO disabilitato per build normali; il race detector lo abilita.
 
@@ -482,18 +482,12 @@ make bench-transport
 make vuln
 ```
 
-`make vuln` esegue `govulncheck ./...`. Fa parte di `check`: `go.mod`
-pinza `toolchain go1.27.4`, patch del 2026-11-10 che chiude 12 advisory (11
-nel toolchain/cgo, una in `net/http`); `govulncheck` non riporta advisory
-raggiungibili da questo codice. Le patch precedenti no: con la 1.26.6 erano
-11 e la 1.27.2 aveva ancora GO-2026-6809. La dipendenza indiretta
-`golang.org/x/crypto` è alla v0.59.0, che non contiene più il pacchetto
-`openpgp` non manutenuto di GO-2026-5932. `govulncheck` giudica la standard
-library del Go in uso, non il minimo: un Go locale senza la patch che chiude
-un'advisory fa fallire il gate anche se il codice è a posto, e
-`GOTOOLCHAIN=go1.27.4 make vuln` riproduce la toolchain della CI. Il minimo va
-rialzato quando una nuova advisory raggiungibile viene chiusa da una patch
-successiva.
+`make vuln` esegue `govulncheck ./...` ed è parte di `check`. Go 1.27.5
+corregge quattro advisory raggiungibili con 1.27.4 (GO-2026-7052,
+GO-2026-7051, GO-2026-7049 e GO-2026-7038). `govulncheck` giudica la
+standard library del Go in uso: `GOTOOLCHAIN=go1.27.5 make vuln` riproduce
+la toolchain pinzata. Rialzare il minimo quando una patch successiva corregge
+una nuova advisory raggiungibile.
 
 I test root-gated e alcuni e2e richiedono privilegi reali, xattr, ACL,
 capability, device/FIFO, Docker o rete. Non sostituirli con mock quando il gate
@@ -679,6 +673,11 @@ portano `//nolint:staticcheck` motivato), `lz4` 4.1.35, `xz` 0.5.18 (pin
 invariati), `x/crypto` 0.60.0, otel 1.48.0. `docs/cli.md` rigenerato: il
 rendering bool di pflag 1.1.0 lo faceva già divergere su HEAD. `make check`
 verde con proto-check in SKIP (protoc assente).
+
+Aggiornamento 2026-12-19: Go 1.27.5, golangci-lint 2.16.0,
+govulncheck 1.11.0, protoc 37.1 e `klauspost/compress` 1.21.0. I pin
+zstd livello 4 dei vettori testuali sono cambiati: il possibile ricarico
+`--dedup` è documentato nel changelog.
 
 ## Documentazione autorevole
 

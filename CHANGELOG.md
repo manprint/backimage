@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.6] - 2026-12-19
+
+- **Sicurezza.** Go 1.27.5 corregge gli advisory raggiungibili
+  GO-2026-7052, GO-2026-7051, GO-2026-7049 e GO-2026-7038; aggiornati anche
+  `golang.org/x/net` e `x/crypto`. Ricompilare binari e immagini esistenti.
+- **Compressione e dedup.** `klauspost/compress` 1.20.5 → 1.21.0 cambia
+  l'output zstd livello 4 sui vettori testuali da 4 KiB e 1 MiB. Il primo
+  backup `--dedup` può ricaricare i chunk interessati; produttori con versioni
+  miste possono ricaricarli a ogni cambio. Aggiornare insieme client e server v2.
+- **Tool e dipendenze.** Aggiornati `moby/moby/client`, `x/sys`, `x/term`,
+  dipendenze indirette, golangci-lint 2.16.0, govulncheck 1.11.0 e protoc 37.1.
+
 ## [0.7.5] - 2026-12-05
 
 Aggiornamento di dipendenze: nessuna modifica al formato né agli exit code.
